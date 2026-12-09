@@ -8,8 +8,8 @@ const {item} = Astro.props;
 const donation = item.slug === 'doe-doacoes';
 ---
 <Base title={item.title} description={donation ? 'Neste Natal, apoie o Projeto Mãe Social da Rede Habitare. Saiba como contribuir via Pix ou transferência bancária.' : item.summary}>
-  <div class="container breadcrumb"><a href="/faca-parte"><Arrow direction="left" /> Faça parte</a><span aria-hidden="true">/</span><span>{item.title}</span></div>
-  {donation ? <ChristmasDonation /> : <>
+  {donation ? <ChristmasDonation title={item.title} /> : <>
+    <div class="container breadcrumb"><a href="/faca-parte"><Arrow direction="left" /> Faça parte</a><span aria-hidden="true">/</span><span>{item.title}</span></div>
     <section class:list={['support-detail',`theme-${item.theme}`]}><div class="container detail-grid"><div><p class="eyebrow">{item.title}</p><h1>{item.heading}</h1><p class="lead">{item.summary}</p><a class="button" href={item.href}>{item.label}<span aria-hidden="true"><Arrow /></span></a></div><img class="detail-image" style={item.slug === 'mae-social' ? 'object-position:25% center' : undefined} src={item.image} alt={item.alt} width="450" height="350" fetchpriority="high" /></div></section>
     <section class="section"><div class="container reading">{item.paragraphs.map(paragraph => <p>{paragraph}</p>)}{item.points.length > 0 && <ul class="benefits">{item.points.map(point => <li>{point}</li>)}</ul>}<a class="button" href={item.href}>{item.label}<span aria-hidden="true"><Arrow /></span></a></div></section>
   </>}
