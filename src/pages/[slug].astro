@@ -1,16 +1,26 @@
 ---
 import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
-import Pix from '../components/Pix.astro';
+import ChristmasDonation from '../components/ChristmasDonation.astro';
 import { support,site } from '../data/site';
 export function getStaticPaths() { return support.filter(item => item.slug !== 'seja-membro').map(item => ({params:{slug:item.slug},props:{item}})); }
 const {item} = Astro.props;
 const donation = item.slug === 'doe-doacoes';
+const donationSocialImage = donation ? {
+  socialImage: new URL(
+    '/images/og-projeto-mae-social-habitare-1200x630.png',
+    import.meta.env.PUBLIC_RELEASE_READY === 'true' ? Astro.site : 'https://habitare-nu.vercel.app',
+  ).href,
+  socialImageType: 'image/png',
+  socialImageDimensions: { width: 1200, height: 630 },
+  socialImageAlt: 'Mãos e fitas em aquarela. O cuidado é um presente que não se embrulha. Faça uma doação para o Projeto Mãe Social da Rede Habitare.',
+} : {};
 ---
-<Base title={item.title} description={item.summary}>
-  <div class="container breadcrumb"><a href="/faca-parte"><Arrow direction="left" /> Faça parte</a><span aria-hidden="true">/</span><span>{item.title}</span></div>
-  <section class:list={['support-detail',`theme-${item.theme}`]}><div class="container detail-grid"><div><p class="eyebrow">{item.title}</p><h1>{item.heading}</h1><p class="lead">{item.summary}</p><a class="button" href={item.href}>{item.label}<span aria-hidden="true"><Arrow /></span></a></div><img class="detail-image" style={item.slug === 'mae-social' ? 'object-position:25% center' : undefined} src={item.image} alt={item.alt} width="450" height="350" fetchpriority="high" /></div></section>
-  <section class="section"><div class="container reading">{item.paragraphs.map(paragraph => <p>{paragraph}</p>)}{item.points.length > 0 && <ul class="benefits">{item.points.map(point => <li>{point}</li>)}</ul>}{!donation && <a class="button" href={item.href}>{item.label}<span aria-hidden="true"><Arrow /></span></a>}</div></section>
-  {donation && <Pix />}
+<Base title={item.title} description={donation ? 'Neste Natal, apoie o Projeto Mãe Social da Rede Habitare. Saiba como contribuir via Pix ou transferência bancária.' : item.summary} {...donationSocialImage}>
+  {donation ? <ChristmasDonation title={item.title} /> : <>
+    <div class="container breadcrumb"><a href="/faca-parte"><Arrow direction="left" /> Faça parte</a><span aria-hidden="true">/</span><span>{item.title}</span></div>
+    <section class:list={['support-detail',`theme-${item.theme}`]}><div class="container detail-grid"><div><p class="eyebrow">{item.title}</p><h1>{item.heading}</h1><p class="lead">{item.summary}</p><a class="button" href={item.href}>{item.label}<span aria-hidden="true"><Arrow /></span></a></div><img class="detail-image" style={item.slug === 'mae-social' ? 'object-position:25% center' : undefined} src={item.image} alt={item.alt} width="450" height="350" fetchpriority="high" /></div></section>
+    <section class="section"><div class="container reading">{item.paragraphs.map(paragraph => <p>{paragraph}</p>)}{item.points.length > 0 && <ul class="benefits">{item.points.map(point => <li>{point}</li>)}</ul>}<a class="button" href={item.href}>{item.label}<span aria-hidden="true"><Arrow /></span></a></div></section>
+  </>}
   <section class="section"><div class="container contact-box"><div><h2>Dúvidas ou mais informações? Entre em contato:</h2></div><a class="text-link" href={`mailto:${site.email}`}>{site.email}<span aria-hidden="true"><Arrow /></span></a></div></section>
 </Base>

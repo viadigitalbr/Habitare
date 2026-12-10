@@ -1,0 +1,280 @@
+---
+import Arrow from './Arrow.astro';
+import Pix from './Pix.astro';
+import { paths } from '../data/site';
+
+interface Props { title: string }
+const { title } = Astro.props;
+
+const impact = [
+  {
+    title: 'Visitas domiciliares',
+    description: 'As Mães Sociais vão até as famílias para oferecer cuidado e acolhimento.',
+    image: '/images/natal-impacto-visitas.webp',
+  },
+  {
+    title: 'Apoio no puerpério',
+    description: 'As mães recebem apoio prático e emocional durante as primeiras semanas e meses após o nascimento.',
+    image: '/images/natal-impacto-puerperio.webp',
+  },
+  {
+    title: 'Fortalecimento do vínculo',
+    description: 'O apoio ajuda as mães a se sentirem amparadas enquanto constroem o vínculo com seus bebês.',
+    image: '/images/natal-impacto-vinculo.webp',
+  },
+];
+---
+
+<section class="campaign-hero" aria-labelledby="titulo-campanha">
+  <img class="campaign-background" src="/images/bg-faca-doacao.png" alt="" width="1536" height="1024" fetchpriority="high" />
+  <div class="container breadcrumb">
+    <a href="/faca-parte"><Arrow direction="left" /> Faça parte</a>
+    <span aria-hidden="true">/</span>
+    <span>{title}</span>
+  </div>
+  <div class="container campaign-copy">
+    <p class="eyebrow">Faça uma doação</p>
+    <h1 id="titulo-campanha">O cuidado é um presente que não se embrulha.</h1>
+    <a class="button" href="#como-doar">Doe para o Projeto Mãe Social <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="section campaign-impact" aria-labelledby="destino-da-doacao">
+  <div class="container">
+    <div class="impact-intro">
+      <h2 id="destino-da-doacao">O destino da sua doação</h2>
+      <p>Neste Natal, as doações da campanha serão destinadas ao Projeto Mãe Social da Rede Habitare, que acolhe mães e bebês em situação de vulnerabilidade no puerpério, especialmente quando não contam com uma rede de apoio.</p>
+    </div>
+    <ul class="impact-grid" role="list">
+      {impact.map(({ title, description, image }) => (
+        <li>
+          <div class="impact-image">
+            <img src={image} alt="" width="768" height="512" loading="lazy" decoding="async" />
+          </div>
+          <div class="impact-copy">
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<div class="section ways-to-give">
+  <Pix>
+    <p class="centered gift-amounts">Doe o valor que desejar. Se quiser uma referência, você pode contribuir com R$&nbsp;30, R$&nbsp;50, R$&nbsp;100 ou R$&nbsp;200.</p>
+  </Pix>
+</div>
+
+<section class="container campaign-about" aria-labelledby="conheca-a-habitare">
+  <div>
+    <h2 id="conheca-a-habitare">Conheça a Rede Habitare</h2>
+    <p>Acolhimento, formação e pesquisa em saúde mental materno-infantil.</p>
+  </div>
+  <a class="button" href={paths.sobre}>Nossa história e atuação <Arrow direction="right" /></a>
+</section>
+
+<style>
+  .campaign-hero {
+    position: relative;
+    isolation: isolate;
+    background: #efeeec;
+    padding-top: 100px;
+  }
+
+  .campaign-background {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+  }
+
+  .campaign-copy {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: clamp(420px, 41.5vw, 700px);
+    padding-block: 36px;
+  }
+
+  .campaign-copy .eyebrow {
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .campaign-copy h1 {
+    color: var(--ink);
+    font-size: clamp(2.75rem, 4.4vw, 4.45rem);
+    line-height: 1.1;
+    max-width: 42%;
+    text-wrap: balance;
+  }
+
+  .campaign-copy .button {
+    max-width: 100%;
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  .campaign-impact {
+    padding-block: clamp(56px, 7vw, 112px);
+    background: linear-gradient(118deg, #dccde7 10%, #eed5e6 68%, #ffe9eb);
+  }
+
+  .impact-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 80px);
+  }
+
+  .impact-intro h2 {
+    color: var(--ink);
+    font-size: clamp(2.55rem, 4.3vw, 4.3rem);
+    line-height: 1.08;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+
+  .impact-intro p {
+    max-width: 57ch;
+    font-size: clamp(1.03rem, 1.45vw, 1.25rem);
+    line-height: 1.65;
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.8vw, 26px);
+    padding: 0;
+    margin: clamp(28px, 4vw, 54px) 0 0;
+    list-style: none;
+  }
+
+  .impact-grid li {
+    --card-color: #eee4f3;
+    --card-accent: #cca2db;
+    border-top: 4px solid var(--card-accent);
+    border-radius: 0 0 16px 16px;
+    background: var(--card-color);
+    overflow: hidden;
+  }
+
+  .impact-grid li:nth-child(2) {
+    --card-color: #d7edd2;
+    --card-accent: #a5d998;
+  }
+
+  .impact-grid li:nth-child(3) {
+    --card-color: #ffe9eb;
+    --card-accent: #f7bbc0;
+  }
+
+  .impact-image {
+    aspect-ratio: 1.82;
+    overflow: hidden;
+  }
+
+  .impact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .impact-copy {
+    padding: clamp(20px, 2.5vw, 32px);
+  }
+
+  .impact-grid h3 {
+    font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .impact-grid li {
+      transition: transform 260ms ease, box-shadow 260ms ease;
+    }
+
+    .impact-image img {
+      transition: transform 420ms ease;
+    }
+
+    .impact-grid li:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 26px #68447c29;
+    }
+
+    .impact-grid li:hover img {
+      transform: scale(1.055);
+    }
+  }
+
+  .gift-amounts {
+    max-width: 650px;
+    margin: -8px auto 28px;
+  }
+
+  .campaign-about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 64px);
+    padding: clamp(24px, 4vw, 56px);
+    border-top: 4px solid #cca2db;
+    border-radius: 0 0 16px 16px;
+    background: linear-gradient(110deg, var(--lilac), var(--rose));
+  }
+
+  .campaign-about h2 {
+    margin-bottom: 8px;
+    color: var(--plum);
+    text-wrap: initial;
+  }
+
+  .campaign-about .button {
+    flex-shrink: 0;
+    max-width: 100%;
+    background: var(--plum);
+    border-color: var(--plum);
+    text-align: center;
+  }
+
+  .campaign-about .button:hover {
+    background: #523461;
+  }
+
+  @media (max-width: 899px) {
+    .campaign-hero { padding-top: 80px; }
+
+    .campaign-background {
+      width: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      mask-image: linear-gradient(90deg, #0008, #000);
+    }
+
+    .campaign-copy {
+      min-height: 0;
+      padding-block: 28px 64px;
+    }
+
+    .campaign-copy .eyebrow { margin-bottom: 19px; }
+    .campaign-copy h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); max-width: 16ch; }
+    .campaign-copy .button { margin-top: 38px; }
+  }
+
+  @media (max-width: 760px) {
+    .impact-intro { grid-template-columns: 1fr; gap: 14px; }
+    .impact-intro h2 { margin-bottom: 0; }
+    .impact-grid { grid-template-columns: 1fr; gap: 18px; }
+    .impact-image { aspect-ratio: 2.25; }
+    .campaign-about { align-items: start; flex-direction: column; }
+  }
+</style>

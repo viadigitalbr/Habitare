@@ -3,8 +3,24 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PrivacyConsent from '../components/PrivacyConsent.astro';
 import '../styles/global.css';
-interface Props { title: string; description: string; exactTitle?: boolean; socialImage?: string; socialImageAlt?: string; }
-const {title, description, exactTitle = false, socialImage, socialImageAlt = ''} = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  exactTitle?: boolean;
+  socialImage?: string;
+  socialImageAlt?: string;
+  socialImageType?: string;
+  socialImageDimensions?: { width: number; height: number };
+}
+const {
+  title,
+  description,
+  exactTitle = false,
+  socialImage,
+  socialImageAlt = '',
+  socialImageType = 'image/webp',
+  socialImageDimensions,
+} = Astro.props;
 const pageTitle = exactTitle ? title : `${title} | Rede Habitare`;
 const imageUrl = socialImage ? new URL(socialImage, 'https://redehabitare.org.br').href : undefined;
 const organization = {'@context':'https://schema.org', '@type':'Organization', '@id':'https://redehabitare.org.br/#organization', name:'Rede Habitare', url:'https://redehabitare.org.br', logo:'https://redehabitare.org.br/images/logo.png'};
@@ -20,7 +36,15 @@ const ready = import.meta.env.PUBLIC_RELEASE_READY === 'true';
     <link rel="canonical" href={canonical} /><link rel="icon" href="/images/favicon.png" />
     <meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} />
     <meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content="Rede Habitare" />
-    {imageUrl && <><meta property="og:image" content={imageUrl} /><meta property="og:image:alt" content={socialImageAlt} /><meta property="og:image:type" content="image/webp" /></>}
+    {imageUrl && <>
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:alt" content={socialImageAlt} />
+      <meta property="og:image:type" content={socialImageType} />
+      {socialImageDimensions && <>
+        <meta property="og:image:width" content={String(socialImageDimensions.width)} />
+        <meta property="og:image:height" content={String(socialImageDimensions.height)} />
+      </>}
+    </>}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} />
     {imageUrl && <><meta name="twitter:image" content={imageUrl} /><meta name="twitter:image:alt" content={socialImageAlt} /></>}
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
