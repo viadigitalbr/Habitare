@@ -8,7 +8,7 @@
 - Frete explicativo em disclosure “Como funciona o frete?”; preço e cálculo continuam visíveis no resumo. Na etapa 1 de Correios, o frete é anunciado como calculado no próximo passo.
 - Aviso inicial de indisponibilidade removido. É possível passar do pedido aos dados sem credenciais. Abrir o Pix continua dependendo da revisão real do servidor; eventual falha aparece junto à ação, sem simular pagamento ou sucesso.
 - Checkbox “Li e aceito as políticas de privacidade para o processamento deste pedido.” vinculado ao modal informativo, sem botões de aceitar/recusar dentro dele. Texto de finalidade do pedido preservado.
-- Modal separado de Analytics no primeiro acesso sem escolha anterior; ações discretas com área de toque acessível. Fechar sem escolher mantém Analytics bloqueado e não repete o aviso naquela sessão. Preferências podem ser alteradas pelo link discreto “Preferências de cookies”. O aceite do pedido nunca autoriza Analytics.
+- Aviso de privacidade no primeiro acesso sem escolha anterior. Fechar o aviso mantém os cookies opcionais desativados e dispensa nova exibição naquela sessão. As preferências ficam no rodapé e são independentes do aceite do pedido.
 
 Essa revisão substitui a apresentação anterior descrita nos itens históricos abaixo.
 
@@ -24,7 +24,9 @@ Viviana informou que ainda não há política de privacidade e pediu um modal co
 
 O aceite dos dados do pedido permanece obrigatório e independente, com o texto aprovado na copy. O modal não é apresentado como uma política jurídica completa. Recusar Analytics nunca bloqueia o pedido.
 
-O GA4 institucional `G-R427M1B8Q3`, já registrado em `docs/BRIEFING.md`, só carrega quando `PUBLIC_RELEASE_READY=true` **e** o visitante aceita. A prévia não carrega Analytics mesmo após aceitar. A preferência é armazenada localmente, sem dados do pedido. Retirar o consentimento desabilita novas medições, remove cookies `_ga` acessíveis e sincroniza a escolha entre abas. O componente não altera o Header ou o Footer.
+O GA4 institucional `G-R427M1B8Q3` usa o modo de consentimento avançado quando `PUBLIC_RELEASE_READY=true`. O site envia sinais de acesso com o armazenamento de Analytics desativado até o aceite de cookies opcionais. Os eventos personalizados do livro e da página Seja Membro dependem desse aceite. A revogação volta ao modo sem cookies, remove os cookies de medição acessíveis e sincroniza a escolha entre abas. A prévia mantém a coleta desativada. A modelagem de usuários sem consentimento no relatório do GA4 depende da elegibilidade da propriedade.
+
+Antes de publicar esse ajuste, desative a medição otimizada no fluxo Web da Habitare no GA4. A tag do site envia visualizações de página, e o código do site controla o envio dos eventos personalizados conforme a escolha do visitante.
 
 ## Configuração para operação
 
