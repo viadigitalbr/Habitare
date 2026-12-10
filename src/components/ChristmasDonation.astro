@@ -1,6 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import Pix from './Pix.astro';
+import { paths } from '../data/site';
 
 interface Props { title: string }
 const { title } = Astro.props;
@@ -9,14 +10,17 @@ const impact = [
   {
     title: 'Visitas domiciliares',
     description: 'As Mães Sociais vão até as famílias para oferecer cuidado e acolhimento.',
+    image: '/images/natal-impacto-visitas.webp',
   },
   {
     title: 'Apoio no puerpério',
     description: 'As mães recebem apoio prático e emocional durante as primeiras semanas e meses após o nascimento.',
+    image: '/images/natal-impacto-puerperio.webp',
   },
   {
     title: 'Fortalecimento do vínculo',
     description: 'O apoio ajuda as mães a se sentirem amparadas enquanto constroem o vínculo com seus bebês.',
+    image: '/images/natal-impacto-vinculo.webp',
   },
 ];
 ---
@@ -31,10 +35,9 @@ const impact = [
     <div class="campaign-copy">
       <p class="eyebrow">Projeto Mãe Social</p>
       <h1 id="titulo-campanha">O cuidado é um presente que não se embrulha.</h1>
-      <p class="lead">Neste Natal, ajude a transformar histórias.</p>
-      <a class="button" href="#como-doar">Doe para o Projeto Mãe Social <span aria-hidden="true">↓</span></a>
     </div>
     <div class="campaign-art">
+      <p class="christmas-callout"><strong>Neste Natal,</strong> ajude a transformar histórias.</p>
       <img
         src="/images/natal-mae-social-aquarela.png"
         alt="Mãos acolhendo fitas entrelaçadas em aquarela, nas cores lilás, rosa e verde."
@@ -43,6 +46,7 @@ const impact = [
         fetchpriority="high"
       />
     </div>
+    <a class="button campaign-action" href="#como-doar">Doe para o Projeto Mãe Social <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -53,10 +57,15 @@ const impact = [
       <p>Neste Natal, as doações da campanha serão destinadas ao Projeto Mãe Social da Rede Habitare, que acolhe mães e bebês em situação de vulnerabilidade no puerpério, especialmente quando não contam com uma rede de apoio.</p>
     </div>
     <ul class="impact-grid" role="list">
-      {impact.map(({ title, description }) => (
+      {impact.map(({ title, description, image }) => (
         <li>
-          <h3>{title}</h3>
-          <p>{description}</p>
+          <div class="impact-image">
+            <img src={image} alt="" width="768" height="512" loading="lazy" decoding="async" />
+          </div>
+          <div class="impact-copy">
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -65,9 +74,17 @@ const impact = [
 
 <div class="section ways-to-give">
   <Pix>
-    <p class="centered gift-amounts">Doe o valor que desejar. Se quiser uma referência, você pode contribuir com R$ 30, R$ 50, R$ 100 ou R$ 200.</p>
+    <p class="centered gift-amounts">Doe o valor que desejar. Se quiser uma referência, você pode contribuir com R$&nbsp;30, R$&nbsp;50, R$&nbsp;100 ou R$&nbsp;200.</p>
   </Pix>
 </div>
+
+<section class="container campaign-about" aria-labelledby="conheca-a-habitare">
+  <div>
+    <h2 id="conheca-a-habitare">Conheça a Rede Habitare</h2>
+    <p>Acolhimento, formação e pesquisa em saúde mental materno-infantil.</p>
+  </div>
+  <a class="button" href={paths.sobre}>Nossa história e atuação <Arrow direction="right" /></a>
+</section>
 
 <style>
   .campaign-hero {
@@ -78,11 +95,15 @@ const impact = [
 
   .campaign-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template: "copy art" 1.25fr "action art" 1fr / minmax(0, 0.87fr) minmax(0, 1.13fr);
     align-items: center;
-    gap: clamp(20px, 3vw, 48px);
-    min-height: clamp(450px, 38vw, 650px);
-    padding-block: clamp(30px, 4vw, 68px) clamp(50px, 6vw, 94px);
+    column-gap: clamp(20px, 3.7vw, 55px);
+    padding-block: clamp(30px, 3.8vw, 60px) clamp(42px, 4.5vw, 72px);
+  }
+
+  .campaign-copy {
+    grid-area: copy;
+    align-self: end;
   }
 
   .campaign-copy .eyebrow {
@@ -97,15 +118,86 @@ const impact = [
     text-wrap: balance;
   }
 
-  .campaign-copy .lead {
-    margin-block: 24px 30px;
+  .campaign-action {
+    grid-area: action;
+    align-self: start;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  .campaign-art {
+    grid-area: art;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+  }
+
+  .campaign-art::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -6% -1% -7%;
+    background:
+      radial-gradient(ellipse at 25% 53%, #f7bbc090, transparent 54%),
+      radial-gradient(ellipse at 70% 23%, var(--green), transparent 52%),
+      radial-gradient(ellipse at 67% 72%, var(--lilac), transparent 57%);
+    mask-image: radial-gradient(ellipse closest-side, #000 44%, #000b 72%, transparent 100%);
+  }
+
+  .christmas-callout {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    padding-inline: 26px;
+    color: var(--plum);
+    font: 500 clamp(1.25rem, 2.45vw, 2.05rem)/1.26 var(--title);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .christmas-callout strong {
+    display: table;
+    margin: 0 auto 0.18em;
+    padding-inline: 0.08em;
+    background: linear-gradient(transparent 69%, #f7bbc0 69%, #f7bbc0 93%, transparent 93%);
+    border-radius: 0 0 38% 24%;
+    font-size: clamp(2.5rem, 4.65vw, 4.45rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .christmas-callout::before,
+  .christmas-callout::after {
+    content: '';
+    position: absolute;
+    width: clamp(16px, 3vw, 38px);
+    aspect-ratio: 1;
+    clip-path: polygon(50% 0, 59% 35%, 80% 20%, 65% 41%, 100% 50%, 65% 59%, 80% 80%, 59% 65%, 50% 100%, 41% 65%, 20% 80%, 35% 59%, 0 50%, 35% 41%, 20% 20%, 41% 35%);
+    pointer-events: none;
+  }
+
+  .christmas-callout::before {
+    top: 32%;
+    left: 1%;
+    background: var(--accent);
+    opacity: 0.7;
+    transform: rotate(-12deg);
+  }
+
+  .christmas-callout::after {
+    top: -4%;
+    right: 6%;
+    background: #cca2db;
+    transform: rotate(12deg) scale(1.22);
   }
 
   .campaign-art img {
-    width: 112%;
+    width: 106%;
     max-width: none;
-    height: auto;
-    margin-inline: -4% -8%;
+    margin-top: clamp(-36px, -2.6vw, -12px);
   }
 
   .campaign-impact {
@@ -146,20 +238,36 @@ const impact = [
   .impact-grid li {
     --card-color: #eee4f3;
     --card-accent: #cca2db;
-    padding: clamp(20px, 2.5vw, 34px);
     border-top: 4px solid var(--card-accent);
     border-radius: 0 0 16px 16px;
     background: var(--card-color);
+    overflow: hidden;
   }
 
   .impact-grid li:nth-child(2) {
+    --card-color: #d7edd2;
+    --card-accent: #a5d998;
+  }
+
+  .impact-grid li:nth-child(3) {
     --card-color: #ffe9eb;
     --card-accent: #f7bbc0;
   }
 
-  .impact-grid li:nth-child(3) {
-    --card-color: #d7edd2;
-    --card-accent: #a5d998;
+  .impact-image {
+    aspect-ratio: 1.82;
+    overflow: hidden;
+  }
+
+  .impact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .impact-copy {
+    padding: clamp(20px, 2.5vw, 32px);
   }
 
   .impact-grid h3 {
@@ -168,30 +276,77 @@ const impact = [
     margin-bottom: 12px;
   }
 
-  .ways-to-give { background: var(--paper); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .impact-grid li {
+      transition: transform 260ms ease, box-shadow 260ms ease;
+    }
+
+    .impact-image img {
+      transition: transform 420ms ease;
+    }
+
+    .impact-grid li:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 26px #68447c29;
+    }
+
+    .impact-grid li:hover img {
+      transform: scale(1.055);
+    }
+  }
 
   .gift-amounts {
     max-width: 650px;
     margin: -8px auto 28px;
   }
 
+  .campaign-about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 64px);
+    padding: clamp(24px, 4vw, 56px);
+    border-top: 4px solid #cca2db;
+    border-radius: 0 0 16px 16px;
+    background: linear-gradient(110deg, var(--lilac), var(--rose));
+  }
+
+  .campaign-about h2 {
+    margin-bottom: 8px;
+    color: var(--plum);
+    text-wrap: initial;
+  }
+
+  .campaign-about .button {
+    flex-shrink: 0;
+    max-width: 100%;
+    background: var(--plum);
+    border-color: var(--plum);
+    text-align: center;
+  }
+
+  .campaign-about .button:hover {
+    background: #523461;
+  }
+
   @media (max-width: 760px) {
     .campaign-hero { padding-top: 80px; }
 
-    .campaign-grid, .impact-intro, .impact-grid {
-      grid-template-columns: 1fr;
-    }
-
     .campaign-grid {
-      min-height: 0;
-      gap: 12px;
-      padding-block: 19px 32px;
+      grid-template: "copy" auto "art" auto "action" auto / minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 16px 32px;
     }
 
+    .campaign-copy .eyebrow { margin-bottom: 13px; }
     .campaign-copy h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); }
-    .campaign-copy .lead { margin-block: 18px 24px; }
-    .campaign-art img { width: 100%; margin-inline: 0; }
-    .impact-intro { gap: 14px; }
-    .impact-grid { gap: 12px; }
+    .campaign-art { margin-top: 8px; }
+    .campaign-art img { width: min(100%, 450px); }
+    .campaign-action { margin-top: -5px; }
+    .impact-intro { grid-template-columns: 1fr; gap: 14px; }
+    .impact-intro h2 { margin-bottom: 0; }
+    .impact-grid { grid-template-columns: 1fr; gap: 18px; }
+    .impact-image { aspect-ratio: 2.25; }
+    .campaign-about { align-items: start; flex-direction: column; }
   }
 </style>

@@ -1,14 +1,111 @@
 ---
 import {site} from '../data/site';
 ---
-<section id="como-doar" class="donation-section container">
-  <h2 class="centered">Escolha como contribuir</h2>
+<section id="como-doar" class="donation-section container" aria-labelledby="escolha-como-contribuir">
+  <h2 id="escolha-como-contribuir" class="centered">Escolha como contribuir</h2>
   <slot />
   <div class="donation-grid">
-    <div class="donation-box theme-green"><p class="eyebrow">Pix</p><h3>Um gesto de cuidado</h3><p>A chave Pix é o CNPJ da Habitare.</p><p class="pix-key" id="pix-value">{site.cnpj}</p><button class="button" data-copy-pix={site.cnpj}>Copiar chave Pix <span aria-hidden="true">⧉</span></button><p class="copy-status" role="status" aria-live="polite"></p></div>
-    <div class="donation-box theme-lilac"><p class="eyebrow">Transferência bancária</p><h3>Banco Itaú</h3><dl><div><dt>Agência</dt><dd>8463</dd></div><div><dt>Conta corrente</dt><dd>08200-1</dd></div><div><dt>CNPJ</dt><dd>{site.cnpj}</dd></div></dl></div>
+    <div class="donation-box pix-option">
+      <h3>Doe via Pix</h3>
+      <p>A chave Pix é o CNPJ da Habitare.</p>
+      <p class="pix-key" id="pix-value">{site.cnpj}</p>
+      <button class="button" type="button" data-copy-pix={site.cnpj}>Copiar chave Pix <span aria-hidden="true">⧉</span></button>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="donation-box bank-option">
+      <h3>Transferência bancária</h3>
+      <p>Banco Itaú</p>
+      <dl>
+        <div><dt>Agência</dt><dd>8463</dd></div>
+        <div><dt>Conta corrente</dt><dd>08200-1</dd></div>
+        <div><dt>CNPJ</dt><dd>{site.cnpj}</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
+
+<style>
+  .donation-section {
+    scroll-margin-top: 0;
+  }
+
+  .donation-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(16px, 2.25vw, 32px);
+  }
+
+  .donation-box {
+    border-top: 4px solid var(--card-accent);
+    border-radius: 0 0 16px 16px;
+  }
+
+  .pix-option {
+    --card-accent: #a5d998;
+    padding: clamp(24px, 3.5vw, 52px);
+    background: var(--green);
+  }
+
+  .pix-option h3 {
+    color: var(--plum);
+    font: 500 clamp(2rem, 3.1vw, 2.8rem)/1.12 var(--title);
+  }
+
+  .pix-key {
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px 14px;
+    border: 1px solid #a5d998;
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .pix-option .button {
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+
+  .pix-option .button:hover {
+    background: #523461;
+  }
+
+  .copy-status {
+    min-height: 1.4em;
+    margin-top: 8px;
+  }
+
+  .bank-option {
+    --card-accent: var(--lilac);
+    padding: clamp(22px, 2.65vw, 38px);
+    background: #eeede8;
+  }
+
+  .bank-option h3 {
+    margin-bottom: 4px;
+    font-size: 1.16rem;
+    text-wrap: initial;
+  }
+
+  .bank-option p {
+    margin-bottom: 8px;
+  }
+
+  .bank-option dl > div {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .bank-option dl > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  @media (max-width: 760px) {
+    .donation-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-copy-pix]');
   button?.addEventListener('click', async () => {
