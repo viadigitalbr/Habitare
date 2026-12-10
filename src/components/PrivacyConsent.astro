@@ -7,9 +7,9 @@ const measurementId = 'G-R427M1B8Q3';
     <div class="privacy-dialog-body">
       <button type="button" class="privacy-close" data-analytics-close aria-label="Fechar preferências de cookies">×</button>
       <h2 id="analytics-title">Sua privacidade</h2>
-      <p>Usamos cookies do Google Analytics para entender a navegação e melhorar o site, somente com seu consentimento. Você pode recusar ou mudar sua escolha a qualquer momento.</p>
+      <p>O Google Analytics mede acessos às páginas. Se você recusar os cookies opcionais, o site envia sinais de acesso sem cookies. O aceite permite medir interações com mais detalhes.</p>
       <p class="privacy-status" data-consent-status aria-live="polite"></p>
-      <div class="privacy-actions"><button type="button" data-consent-accept>Aceitar Analytics</button><button type="button" data-consent-deny>Recusar Analytics</button><button type="button" data-consent-withdraw hidden>Retirar consentimento</button></div>
+      <div class="privacy-actions"><button type="button" data-consent-accept>Aceitar cookies opcionais</button><button type="button" data-consent-deny>Recusar cookies opcionais</button><button type="button" data-consent-withdraw hidden>Retirar consentimento</button></div>
     </div>
   </dialog>
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
@@ -18,58 +18,70 @@ const measurementId = 'G-R427M1B8Q3';
       <h2 id="privacy-title">Políticas de privacidade</h2>
       <h3>Dados do seu pedido</h3>
       <p>Seus dados serão utilizados pela Rede Habitare exclusivamente para identificar o pagamento, processar seu pedido, realizar a entrega ou retirada do livro e entrar em contato com você sobre esta compra.</p>
-      <h3>Estatísticas de navegação</h3>
-      <p>Este site utiliza o Google Analytics 4 (GA4) para coletar informações estatísticas sobre navegação, como páginas acessadas, tempo de permanência e tipo de dispositivo. O objetivo é compreender o uso do site e melhorar sua experiência.</p>
-      <p>O uso do Analytics ocorre somente mediante consentimento. Você pode recusar ou retirar esse consentimento a qualquer momento.</p>
+      <h3>Medição de acessos</h3>
+      <p>Usamos o Google Analytics 4 para acompanhar acessos às páginas e entender a audiência do site. Antes do aceite ou após a recusa, o site envia sinais de acesso sem usar cookies de medição.</p>
+      <h3>Cookies opcionais de navegação</h3>
+      <p>Com seu consentimento, usamos o Google Analytics 4 para analisar páginas visitadas, tempo de permanência e interações, como cliques em botões e etapas do formulário do livro.</p>
       <p>Não utilizamos esses dados para publicidade personalizada nem para venda de informações pessoais.</p>
-      <p>O consentimento para Analytics é opcional e independente do seu pedido. Você pode alterar essa escolha em “Preferências de cookies”, no final da página.</p>
+      <p>A escolha sobre os cookies opcionais é independente do seu pedido. Você pode recusar ou retirar o consentimento em “Preferências de Cookies”, no final da página.</p>
     </div>
   </dialog>
 </div>
 <script>
+  import type { AnalyticsWindow } from '../lib/analytics';
+
   const root = document.querySelector<HTMLElement>('[data-privacy-root]')!;
   const dialog = root.querySelector<HTMLDialogElement>('#analytics-dialog')!;
   const policy = root.querySelector<HTMLDialogElement>('#privacy-dialog')!;
   const key = 'habitare-analytics-consent-v1';
   const id = root.dataset.measurementId!;
   const enabled = root.dataset.analyticsEnabled === 'true';
-  type GAWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; habitareAnalyticsAllowed?: boolean; [key: `ga-disable-${string}`]: boolean };
-  const ga = window as unknown as GAWindow;
-  let consent: string | null = null;
-  try { consent = localStorage.getItem(key); } catch { /* Choice remains valid in memory. */ }
+  type Consent = 'granted' | 'denied';
+  const ga = window as AnalyticsWindow;
+  const normalizeConsent = (value: string | null): Consent | null =>
+    value === 'granted' || value === 'denied' ? value : null;
+  let consent: Consent | null = null;
+  try { consent = normalizeConsent(localStorage.getItem(key)); } catch { /* Choice remains valid in memory. */ }
   const status = root.querySelector<HTMLElement>('[data-consent-status]')!;
   const render = () => {
     root.querySelector<HTMLButtonElement>('[data-consent-withdraw]')!.hidden = consent !== 'granted';
     status.hidden = consent === null;
-    status.textContent = consent === 'granted' ? 'Sua escolha: Analytics permitido.' : 'Analytics não autorizado. Você pode navegar e fazer seu pedido normalmente.';
+    status.textContent = consent === 'granted' ? 'Você autorizou os cookies opcionais.' : 'Você recusou os cookies opcionais.';
   };
   function start() {
-    if (!enabled || consent !== 'granted' || document.getElementById('habitare-ga')) return;
-    ga[`ga-disable-${id}`] = false;
+    if (!enabled || document.getElementById('habitare-ga')) return;
     ga.dataLayer = ga.dataLayer || [];
     ga.gtag = function () { ga.dataLayer!.push(arguments); };
-    ga.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    ga.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    ga.gtag('set', 'ads_data_redaction', true);
+    ga.gtag('set', 'url_passthrough', false);
+    if (consent === 'granted') ga.gtag('consent', 'update', { analytics_storage: 'granted' });
     ga.gtag('js', new Date());
     ga.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, page_location: location.origin + location.pathname, page_referrer: document.referrer ? new URL(document.referrer).origin : '', send_page_view: true });
-    ga.habitareAnalyticsAllowed = true;
+    ga.habitareAnalyticsAllowed = consent === 'granted';
     const script = document.createElement('script'); script.id = 'habitare-ga'; script.async = true; script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`; document.head.append(script);
   }
-  function choose(value: string) {
-    consent = value;
-    try { localStorage.setItem(key, value); } catch {}
-    if (value === 'granted') start();
-    else {
-      ga.habitareAnalyticsAllowed = false;
-      ga[`ga-disable-${id}`] = true;
-      document.getElementById('habitare-ga')?.remove();
-      for (const cookie of document.cookie.split(';')) {
-        const name = cookie.split('=')[0].trim();
-        if (!name.startsWith('_ga')) continue;
-        const domains = ['', location.hostname, '.' + location.hostname, '.redehabitare.org.br'];
-        for (const domain of domains) document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? '; Domain=' + domain : ''}`;
-      }
+  function clearAnalyticsCookies() {
+    for (const cookie of document.cookie.split(';')) {
+      const name = cookie.split('=')[0].trim();
+      if (!/^_(?:ga(?:_.*)?|gid|gat(?:_.*)?)$/.test(name)) continue;
+      const domains = ['', location.hostname, '.redehabitare.org.br'];
+      for (const domain of domains) document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? '; Domain=' + domain : ''}`;
     }
-    render(); dialog.close();
+  }
+  function updateConsent(value: Consent | null) {
+    consent = value;
+    ga.habitareAnalyticsAllowed = enabled && value === 'granted';
+    if (enabled) {
+      ga.gtag?.('consent', 'update', { analytics_storage: value ?? 'denied' });
+      if (value !== 'granted') clearAnalyticsCookies();
+    }
+    render();
+  }
+  function choose(value: Consent) {
+    try { localStorage.setItem(key, value); } catch { /* Choice remains valid in memory. */ }
+    updateConsent(value);
+    dialog.close();
   }
   document.addEventListener('click', event => {
     const target = event.target as Element;
@@ -84,8 +96,7 @@ const measurementId = 'G-R427M1B8Q3';
   root.querySelector('[data-consent-withdraw]')!.addEventListener('click', () => choose('denied'));
   window.addEventListener('storage', event => {
     if (event.key !== key) return;
-    if (event.newValue === 'granted') { consent = 'granted'; render(); start(); }
-    else choose('denied');
+    updateConsent(normalizeConsent(event.newValue));
   });
   render(); start();
   if (consent === null) {

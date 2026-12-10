@@ -38,15 +38,13 @@ if (formUrl && !/^https:\/\//i.test(formUrl)) throw new Error('PUBLIC_MEMBER_FOR
   <section class="section"><div class="container contact-box member-contact"><h2>Dúvidas ou mais informações? Entre em contato:</h2><a class="text-link" href={`mailto:${site.email}`}>{site.email}<span aria-hidden="true"><Arrow /></span></a></div></section>
 </Base>
 <script>
-  type AnalyticsWindow = Window & { gtag?: (...args: unknown[]) => void; dataLayer?: Record<string, unknown>[] };
+  import { trackAnalytics } from '../lib/analytics';
+
   document.querySelectorAll<HTMLAnchorElement>('[data-member-cta]').forEach(link => {
     link.addEventListener('click', () => {
       const location = link.dataset.memberCta;
       const event = location === 'hero' ? 'cta_membro_hero' : 'cta_membro_form';
-      const parameters = { page_path: '/seja-membro', cta_location: location, cta_label: link.textContent?.trim() };
-      const analytics = window as AnalyticsWindow;
-      if (typeof analytics.gtag === 'function') analytics.gtag('event', event, parameters);
-      else if (Array.isArray(analytics.dataLayer)) analytics.dataLayer.push({ event, ...parameters });
+      trackAnalytics(event, { page_path: '/seja-membro', cta_location: location, cta_label: link.textContent?.trim() });
     });
   });
 </script>
