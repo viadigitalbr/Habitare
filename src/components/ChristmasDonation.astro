@@ -26,27 +26,16 @@ const impact = [
 ---
 
 <section class="campaign-hero" aria-labelledby="titulo-campanha">
+  <img class="campaign-background" src="/images/bg-faca-doacao.png" alt="" width="1536" height="1024" fetchpriority="high" />
   <div class="container breadcrumb">
     <a href="/faca-parte"><Arrow direction="left" /> Faça parte</a>
     <span aria-hidden="true">/</span>
     <span>{title}</span>
   </div>
-  <div class="container campaign-grid">
-    <div class="campaign-copy">
-      <p class="eyebrow">Projeto Mãe Social</p>
-      <h1 id="titulo-campanha">O cuidado é um presente que não se embrulha.</h1>
-    </div>
-    <div class="campaign-art">
-      <p class="christmas-callout"><strong>Neste Natal,</strong> ajude a transformar histórias.</p>
-      <img
-        src="/images/natal-mae-social-aquarela.png"
-        alt="Mãos acolhendo fitas entrelaçadas em aquarela, nas cores lilás, rosa e verde."
-        width="1536"
-        height="1024"
-        fetchpriority="high"
-      />
-    </div>
-    <a class="button campaign-action" href="#como-doar">Doe para o Projeto Mãe Social <span aria-hidden="true">↓</span></a>
+  <div class="container campaign-copy">
+    <p class="eyebrow">Faça uma doação</p>
+    <h1 id="titulo-campanha">O cuidado é um presente que não se embrulha.</h1>
+    <a class="button" href="#como-doar">Doe para o Projeto Mãe Social <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -88,22 +77,28 @@ const impact = [
 
 <style>
   .campaign-hero {
-    background: #eeede8;
+    position: relative;
+    isolation: isolate;
+    background: #efeeec;
     padding-top: 100px;
-    overflow: hidden;
   }
 
-  .campaign-grid {
-    display: grid;
-    grid-template: "copy art" 1.25fr "action art" 1fr / minmax(0, 0.87fr) minmax(0, 1.13fr);
-    align-items: center;
-    column-gap: clamp(20px, 3.7vw, 55px);
-    padding-block: clamp(30px, 3.8vw, 60px) clamp(42px, 4.5vw, 72px);
+  .campaign-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
   }
 
   .campaign-copy {
-    grid-area: copy;
-    align-self: end;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: clamp(420px, 41.5vw, 700px);
+    padding-block: 36px;
   }
 
   .campaign-copy .eyebrow {
@@ -115,89 +110,14 @@ const impact = [
     color: var(--ink);
     font-size: clamp(2.75rem, 4.4vw, 4.45rem);
     line-height: 1.1;
+    max-width: 42%;
     text-wrap: balance;
   }
 
-  .campaign-action {
-    grid-area: action;
-    align-self: start;
-    justify-self: start;
+  .campaign-copy .button {
     max-width: 100%;
     margin-top: 28px;
     text-align: center;
-  }
-
-  .campaign-art {
-    grid-area: art;
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    justify-items: center;
-  }
-
-  .campaign-art::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -6% -1% -7%;
-    background:
-      radial-gradient(ellipse at 25% 53%, #f7bbc090, transparent 54%),
-      radial-gradient(ellipse at 70% 23%, var(--green), transparent 52%),
-      radial-gradient(ellipse at 67% 72%, var(--lilac), transparent 57%);
-    mask-image: radial-gradient(ellipse closest-side, #000 44%, #000b 72%, transparent 100%);
-  }
-
-  .christmas-callout {
-    position: relative;
-    z-index: 1;
-    max-width: 100%;
-    padding-inline: 26px;
-    color: var(--plum);
-    font: 500 clamp(1.25rem, 2.45vw, 2.05rem)/1.26 var(--title);
-    text-align: center;
-    text-wrap: balance;
-  }
-
-  .christmas-callout strong {
-    display: table;
-    margin: 0 auto 0.18em;
-    padding-inline: 0.08em;
-    background: linear-gradient(transparent 69%, #f7bbc0 69%, #f7bbc0 93%, transparent 93%);
-    border-radius: 0 0 38% 24%;
-    font-size: clamp(2.5rem, 4.65vw, 4.45rem);
-    font-weight: 600;
-    line-height: 1.05;
-  }
-
-  .christmas-callout::before,
-  .christmas-callout::after {
-    content: '';
-    position: absolute;
-    width: clamp(16px, 3vw, 38px);
-    aspect-ratio: 1;
-    clip-path: polygon(50% 0, 59% 35%, 80% 20%, 65% 41%, 100% 50%, 65% 59%, 80% 80%, 59% 65%, 50% 100%, 41% 65%, 20% 80%, 35% 59%, 0 50%, 35% 41%, 20% 20%, 41% 35%);
-    pointer-events: none;
-  }
-
-  .christmas-callout::before {
-    top: 32%;
-    left: 1%;
-    background: var(--accent);
-    opacity: 0.7;
-    transform: rotate(-12deg);
-  }
-
-  .christmas-callout::after {
-    top: -4%;
-    right: 6%;
-    background: #cca2db;
-    transform: rotate(12deg) scale(1.22);
-  }
-
-  .campaign-art img {
-    width: 106%;
-    max-width: none;
-    margin-top: clamp(-36px, -2.6vw, -12px);
   }
 
   .campaign-impact {
@@ -329,20 +249,26 @@ const impact = [
     background: #523461;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .campaign-hero { padding-top: 80px; }
 
-    .campaign-grid {
-      grid-template: "copy" auto "art" auto "action" auto / minmax(0, 1fr);
-      gap: 16px;
-      padding-block: 16px 32px;
+    .campaign-background {
+      top: auto;
+      height: clamp(280px, 86vw, 540px);
+      object-position: right bottom;
+      mask-image: linear-gradient(transparent, #000 28%);
+    }
+
+    .campaign-copy {
+      min-height: 0;
+      padding-block: 18px clamp(220px, 65vw, 415px);
     }
 
     .campaign-copy .eyebrow { margin-bottom: 13px; }
-    .campaign-copy h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); }
-    .campaign-art { margin-top: 8px; }
-    .campaign-art img { width: min(100%, 450px); }
-    .campaign-action { margin-top: -5px; }
+    .campaign-copy h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); max-width: 16ch; }
+  }
+
+  @media (max-width: 760px) {
     .impact-intro { grid-template-columns: 1fr; gap: 14px; }
     .impact-intro h2 { margin-bottom: 0; }
     .impact-grid { grid-template-columns: 1fr; gap: 18px; }
